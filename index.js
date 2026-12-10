@@ -32,10 +32,25 @@ function createItem(item) {
 	const duplicateButton = clone.querySelector(".to-do__item-button_type_duplicate");
 	const editButton = clone.querySelector(".to-do__item-button_type_edit");
 
-	// кладём текст задачи в элемент
 	textElement.textContent = item;
 
-	// возвращаем готовую задачу
+	deleteButton.addEventListener("click", function () {
+		clone.remove();
+
+		const items = getTasksFromDOM();
+		saveTasks(items);
+	});
+
+	duplicateButton.addEventListener("click", function () {
+		const itemName = textElement.textContent;
+		const newItem = createItem(itemName);
+
+		listElement.prepend(newItem);
+
+		const items = getTasksFromDOM();
+		saveTasks(items);
+	});
+
 	return clone;
 }
 
