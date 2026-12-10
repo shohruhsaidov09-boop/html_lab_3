@@ -51,6 +51,20 @@ function createItem(item) {
 		saveTasks(items);
 	});
 
+	// включаем редактирование по клику на карандаш
+	editButton.addEventListener("click", function () {
+		textElement.setAttribute("contenteditable", "true");
+		textElement.focus();
+	});
+
+	// когда фокус уходит, выключаем редактирование и сохраняем
+	textElement.addEventListener("blur", function () {
+		textElement.setAttribute("contenteditable", "false");
+
+		const items = getTasksFromDOM();
+		saveTasks(items);
+	});
+
 	return clone;
 }
 
