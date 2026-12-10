@@ -12,6 +12,15 @@ const formElement = document.querySelector(".to-do__form");
 const inputElement = document.querySelector(".to-do__input");
 
 function loadTasks() {
+	// смотрим, есть ли сохранённые задачи
+	const savedTasks = localStorage.getItem("tasks");
+
+	// если есть, превращаем строку обратно в массив
+	if (savedTasks) {
+		return JSON.parse(savedTasks);
+	}
+
+	// если нет, берём задачи по умолчанию
 	return items;
 }
 
@@ -31,11 +40,21 @@ function createItem(item) {
 }
 
 function getTasksFromDOM() {
+	// находим тексты всех задач на странице
+	const itemsNamesElements = document.querySelectorAll(".to-do__item-text");
+	const tasks = [];
 
+	// складываем тексты в массив
+	itemsNamesElements.forEach(function (element) {
+		tasks.push(element.textContent);
+	});
+
+	return tasks;
 }
 
 function saveTasks(tasks) {
-
+	// массив нельзя хранить как есть, превращаем в строку
+	localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
 // берём задачи и рисуем каждую на странице
@@ -58,6 +77,9 @@ formElement.addEventListener("submit", function (evt) {
 	const itemElement = createItem(taskText);
 	listElement.prepend(itemElement);
 
-	// очищаем поле ввода
+	// собираем задачи со страницы и сохраняем
+	items = getTasksFromDOM();
+	saveTasks(items);
+
 	inputElement.value = "";
 });
