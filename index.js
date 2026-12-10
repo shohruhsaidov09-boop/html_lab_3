@@ -45,3 +45,19 @@ items.forEach(function (item) {
 	const itemElement = createItem(item);
 	listElement.append(itemElement);
 });
+
+// слушаем отправку формы
+formElement.addEventListener("submit", function (evt) {
+	// отключаем перезагрузку страницы
+	evt.preventDefault();
+
+	// берём текст из поля ввода
+	const taskText = inputElement.value;
+
+	// делаем задачу и ставим в начало списка
+	const itemElement = createItem(taskText);
+	listElement.prepend(itemElement);
+
+	// очищаем поле ввода
+	inputElement.value = "";
+});
